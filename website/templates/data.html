@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block title %}Weather Data{% endblock %}
+
+{% block content %}
+
+<h2>Historical Weather Observations</h2>
+
+<!-- Search form -->
+<form method="GET" action="{{ url_for('data') }}"
+      class="search-form">
+
+    <label for="column">Search by:</label>
+
+    <select name="column" id="column">
+
+        {% for column in search_columns %}
+
+        <option value="{{ column }}"
+            {% if column == selected_column %}selected{% endif %}>
+            {{ column.replace('_', ' ').title() }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <input type="text"
+           name="value"
+           placeholder="Enter search value"
+           value="{{ search_value }}">
+
+    <button type="submit">Search</button>
+
+    <a class="button" href="{{ url_for('data') }}">
+        View All Data
+    </a>
+
+</form>
+
+<p>Total records displayed: {{ records | length }}</p>
+
+<!-- Data table -->
+<div class="table-container">
+
+    <table>
+        <thead>
+            <tr>
+                {% for column in columns %}
+                <th>{{ column.replace('_', ' ').title() }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for record in records %}
+            <tr>
+
+                {% for column in columns %}
+                <td>
+                    {{ record[column] if record[column] is not none else "N/A" }}
+                </td>
+                {% endfor %}
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="{{ columns | length }}">
+                    No matching records found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

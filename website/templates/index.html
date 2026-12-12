@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Canada Weather Explorer{% endblock %}
+
+{% block content %}
+
+<h2>Welcome to Canada Weather Explorer</h2>
+
+<p>
+    Explore historical weather observations collected from
+    Canadian weather stations.
+</p>
+
+<p>
+    Our project uses Python, Pandas, SQLite and Flask to
+    collect, process, store and display weather data.
+</p>
+
+<a class="button" href="{{ url_for('data') }}">
+    Explore Weather Data
+</a>
+
+{% endblock %}

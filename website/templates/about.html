@@ -1,0 +1,201 @@
+
+{% extends "base.html" %}
+
+{% block title %}About the Project{% endblock %}
+
+{% block content %}
+
+<h2>About the Project</h2>
+
+<p>
+    Canada Weather Explorer is a DAB111 group project
+    that demonstrates the collection, cleaning, storage,
+    and presentation of historical Canadian weather data
+    using Python, Pandas, SQLite, and Flask.
+</p>
+
+<h2>Data Source</h2>
+
+<p>
+    The weather data was obtained from Environment and
+    Climate Change Canada (ECCC) through its Historical
+    Climate Data website.
+</p>
+
+<p>
+    The dataset contains 720 hourly weather observations
+    from the BARRIE-ORO weather station in Ontario,
+    Canada, for November 2026.
+</p>
+
+<p>
+    <a href="https://climate.weather.gc.ca/"
+       target="_blank" rel="noopener">
+        Environment and Climate Change Canada -
+        Historical Climate Data
+    </a>
+</p>
+
+<h2>Variable Definitions</h2>
+
+<div class="table-container">
+<table>
+    <thead>
+        <tr>
+            <th>Variable</th>
+            <th>Data Type</th>
+            <th>Unit</th>
+            <th>Definition</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>id</td>
+            <td>INTEGER</td>
+            <td>N/A</td>
+            <td>Unique identifier for each database record.</td>
+        </tr>
+        <tr>
+            <td>longitude</td>
+            <td>REAL</td>
+            <td>Degrees</td>
+            <td>Geographical longitude of the weather station.</td>
+        </tr>
+        <tr>
+            <td>latitude</td>
+            <td>REAL</td>
+            <td>Degrees</td>
+            <td>Geographical latitude of the weather station.</td>
+        </tr>
+        <tr>
+            <td>station_name</td>
+            <td>TEXT</td>
+            <td>N/A</td>
+            <td>Name of the weather observation station.</td>
+        </tr>
+        <tr>
+            <td>climate_id</td>
+            <td>TEXT</td>
+            <td>N/A</td>
+            <td>Official climate station identifier.</td>
+        </tr>
+        <tr>
+            <td>datetime</td>
+            <td>TEXT</td>
+            <td>LST</td>
+            <td>Date and time of the observation in local standard time.</td>
+        </tr>
+        <tr>
+            <td>year</td>
+            <td>INTEGER</td>
+            <td>Year</td>
+            <td>Year of the observation.</td>
+        </tr>
+        <tr>
+            <td>month</td>
+            <td>INTEGER</td>
+            <td>Month</td>
+            <td>Month of the observation, from 1 to 12.</td>
+        </tr>
+        <tr>
+            <td>day</td>
+            <td>INTEGER</td>
+            <td>Day</td>
+            <td>Day of the month.</td>
+        </tr>
+        <tr>
+            <td>time</td>
+            <td>TEXT</td>
+            <td>LST</td>
+            <td>Local standard time of the observation.</td>
+        </tr>
+        <tr>
+            <td>temperature</td>
+            <td>REAL</td>
+            <td>°C</td>
+            <td>Observed air temperature.</td>
+        </tr>
+        <tr>
+            <td>dew_point</td>
+            <td>REAL</td>
+            <td>°C</td>
+            <td>Temperature at which air becomes saturated when cooled at constant pressure and moisture content.</td>
+        </tr>
+        <tr>
+            <td>relative_humidity</td>
+            <td>REAL</td>
+            <td>%</td>
+            <td>Amount of water vapour relative to saturation at the current temperature.</td>
+        </tr>
+        <tr>
+            <td>precipitation</td>
+            <td>REAL</td>
+            <td>mm</td>
+            <td>Hourly precipitation amount expressed as liquid-water equivalent.</td>
+        </tr>
+        <tr>
+            <td>wind_direction</td>
+            <td>REAL</td>
+            <td>Tens of degrees</td>
+            <td>Direction from which the wind is blowing.</td>
+        </tr>
+        <tr>
+            <td>wind_speed</td>
+            <td>REAL</td>
+            <td>km/h</td>
+            <td>Observed wind speed.</td>
+        </tr>
+        <tr>
+            <td>visibility</td>
+            <td>REAL</td>
+            <td>km</td>
+            <td>Horizontal distance at which objects can be seen.</td>
+        </tr>
+        <tr>
+            <td>station_pressure</td>
+            <td>REAL</td>
+            <td>kPa</td>
+            <td>Atmospheric pressure measured at the station elevation.</td>
+        </tr>
+        <tr>
+            <td>humidex</td>
+            <td>REAL</td>
+            <td>Index</td>
+            <td>Measure of perceived heat based on temperature and humidity.</td>
+        </tr>
+        <tr>
+            <td>wind_chill</td>
+            <td>REAL</td>
+            <td>Index</td>
+            <td>Measure of perceived cold based on temperature and wind speed.</td>
+        </tr>
+        <tr>
+            <td>weather_condition</td>
+            <td>TEXT</td>
+            <td>N/A</td>
+            <td>Description of observed weather conditions.</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<h2>Missing Data</h2>
+
+<p>
+    Unavailable weather measurements are stored as NULL
+    values in the database and displayed as N/A on the
+    website. Missing values are not replaced with zero.
+</p>
+
+<h2>Technologies Used</h2>
+
+<ul>
+    <li>Python</li>
+    <li>Pandas</li>
+    <li>SQLite</li>
+    <li>Flask</li>
+    <li>HTML and CSS</li>
+</ul>
+
+{% endblock %}
