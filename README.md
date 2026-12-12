@@ -1,3 +1,7 @@
+# GROUP 07
+
+### Dionisio Tejeda & Jacob Wichiciel
+
 # Canada Weather Explorer
 DAB111 group project. Collects official ECCC daily weather observations, cleans them with pandas, inserts them into one SQLite table using sqlite3, and serves searchable, paginated records through Flask.
 
